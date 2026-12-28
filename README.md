@@ -4,16 +4,10 @@
 
 Zürich · Python, RAG, Agenten, Evals, Kubernetes · [ali.dlaimi@gmx.ch](mailto:ali.dlaimi@gmx.ch)
 
-## Zwei Personen, dieselbe Frage, zwei Antworten
-
-[![Dieselbe Frage, zwei Benutzer: Die Studentin erhält keine Angaben, der Mitarbeiter erhält Betrag und Quelle](https://raw.githubusercontent.com/alidlaimi/rag-assistent/main/docs/screenshots/07_vergleich.png)](https://github.com/alidlaimi/rag-assistent)
-
-Die Studentin darf das Dokument nicht sehen, also erfährt sie nichts davon. Das entscheidet die Datenbankabfrage, nicht der Prompt. Ein Sprachmodell kann man überreden, eine SQL-Bedingung nicht.
-
 ## Projekte
 
 ### [rag-assistent](https://github.com/alidlaimi/rag-assistent)
-Beantwortet Fragen zu Verwaltungsdokumenten, immer mit Quelle. Läuft mit lokalem Modell auf Kubernetes, ohne Verbindung ins Internet.
+Zwei Personen stellen dieselbe Frage und bekommen verschiedene Antworten, weil die eine ein Dokument nicht sehen darf. Das entscheidet die Datenbankabfrage, nicht der Prompt. Läuft mit lokalem Modell auf Kubernetes, ohne Verbindung ins Internet.
 **Belegt:** 28 Berechtigungstests, inklusive Prompt-Injection. Testset: 30/30 mit Claude, 25/32 mit dem lokalen Modell.
 
 ### [creative-automation-agent](https://github.com/alidlaimi/creative-automation-agent)
