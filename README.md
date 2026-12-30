@@ -1,29 +1,37 @@
 # Ali Dlaimi
 
-**Ich baue KI-Assistenten, die im eigenen Haus laufen, Berechtigungen einhalten und getestet sind, bevor sie jemand benutzt.**
+**AI services and full-stack software · Python and C#/.NET · Tests, security, CI/CD**
 
-Zürich · Python, RAG, Agenten, Evals, Kubernetes · [ali.dlaimi@gmx.ch](mailto:ali.dlaimi@gmx.ch)
+Zurich, Switzerland · Open to AI engineering and software roles in Zurich
 
-## Projekte
+I build AI applications and full-stack software from requirements to production – with tests on every level, security enforced in code and automated delivery. Every project below is public, measured and tested: each README states what was measured and how.
 
-### [rag-assistent](https://github.com/alidlaimi/rag-assistent)
-Zwei Personen stellen dieselbe Frage und bekommen verschiedene Antworten, weil die eine ein Dokument nicht sehen darf. Das entscheidet die Datenbankabfrage, nicht der Prompt. Läuft mit lokalem Modell auf Kubernetes, ohne Verbindung ins Internet.
-**Belegt:** 28 Berechtigungstests, inklusive Prompt-Injection. Testset: 30/30 mit Claude, 25/32 mit dem lokalen Modell.
+## Projects
 
-### [creative-automation-agent](https://github.com/alidlaimi/creative-automation-agent)
-Macht aus einem kurzen Briefing geprüfte Werbemittel mit echten Produktdaten. Ein Quality Gate stoppt falsche Preise und erfundene Rabatte, die Freigabe bleibt beim Menschen.
-**Belegt:** 16 von 16 Negativtests gestoppt, rund 3 Rappen pro Variante. Private Arbeitsprobe, nicht mit Galaxus abgestimmt.
+| Project | What it shows | Result |
+|---|---|---|
+| [**On-premises AI application**](https://github.com/alidlaimi/rag-assistent) | Self-hosted open-weight model, permissions in the database query, MCP server, Kubernetes with Argo CD, red team along the OWASP Top 10 for LLM | 58 of 59 attacks on the code held · 0 connections to the internet · 262 tests + 18 E2E on every push |
+| [**DICOM metadata**](https://github.com/alidlaimi/dicom-metadaten) | Full-stack C#/.NET: ASP.NET Core, Entity Framework Core, SQL Server, React with TypeScript, pseudonymisation, traceability modelled on IEC 62304 | 15 of 15 requirements with evidence · 153 tests · CI fails when evidence is missing |
+| [**Creative automation agent**](https://github.com/alidlaimi/creative-automation-agent) | Agent on the official Galaxus MCP interface, versioned skills, structured output, quality gate before approval | 0 factual errors in 48 variants · 16 of 16 negative tests stopped · about 3 Rappen per variant |
+| [**RAG assistant**](https://github.com/alidlaimi/rag-assistent) | Hybrid search in PostgreSQL/pgvector, agent with tool calling, every citation checked, personal data removed before the model call | 30 of 30 test cases · 0 hallucinations · about 2 US cents per answer |
+| [**Migration check**](https://github.com/alidlaimi/migrations-check) | Compares an ERP database before and after an upgrade in the same business view; the exit code blocks go-live | 9 of 9 seeded migration errors found · no false alarm · 20 tests in CI |
 
-### [migrations-check](https://github.com/alidlaimi/migrations-check)
-Vergleicht ERP-Daten vor und nach einem Upgrade und blockiert den Go-Live, wenn etwas nicht stimmt.
-**Belegt:** Alle 9 eingebauten Fehler gefunden, kein Fehlalarm bei der sauberen Migration. Getestet an einem nachgebildeten Odoo-Upgrade.
+## Currently building
 
-## Wie ich arbeite
+A **multi-agent assistant with LangGraph**: a router hands requests to tool-calling agents behind an MCP server, every write action needs confirmation and runs exactly once, and an evaluation suite with LLM-as-judge compares a closed and an open-weight model on quality, latency and cost. An async FastAPI service talks to an ASP.NET Core service through a versioned API contract, traced with OpenTelemetry.
 
-- **Ich entscheide, der Agent setzt um.** Ziel, Architektur, Regeln und Abnahmekriterien lege ich fest. Claude Code implementiert.
-- **Messen statt behaupten.** Tests, Evals und CI zeigen, ob es funktioniert.
-- **Grenzen gehören ins README.** In jedem Projekt steht, was es noch nicht kann.
+## How I work
 
-## Kontakt
+- **Agentic coding with Claude Code.** I set the goal, architecture, rules and acceptance criteria; the agent implements; I secure quality through tests, evals, CI and review – and I can explain every component.
+- **Security in code, not in the prompt.** A language model can be talked round; a SQL condition cannot.
+- **Measure, don't claim.** Test sets, negative tests and cost per answer instead of adjectives.
+- **Decisions on record.** Architecture decision records (ADR) in every larger project.
 
-Ich zeige die Projekte gerne live, 15 Minuten genügen: [ali.dlaimi@gmx.ch](mailto:ali.dlaimi@gmx.ch)
+## Stack
+
+**AI:** Claude API, open-weight models via Ollama, MCP, tool calling, RAG, evaluation, OWASP Top 10 for LLM
+**Backend:** Python (FastAPI, pytest) · C#/.NET (ASP.NET Core, Entity Framework Core, xUnit)
+**Frontend:** React with TypeScript
+**Data:** PostgreSQL with pgvector, SQL Server
+**Operations:** Docker, Kubernetes, Argo CD, GitHub Actions, Linux, Bash
+
